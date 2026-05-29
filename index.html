@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ScanCase — Умный чехол с NFC/RFID</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #FCFCFD;
+      color: #111927;
+      scroll-behavior: smooth;
+      line-height: 1.4;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header / nav */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #1E2A3A, #0F4C5C);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .logo span {
+      color: #0E7C86;
+      background: none;
+      -webkit-background-clip: unset;
+      background-clip: unset;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      font-weight: 500;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #2C3E50;
+      transition: 0.2s;
+    }
+    .nav-links a:hover {
+      color: #0E7C86;
+    }
+    .btn-outline {
+      border: 1.5px solid #0E7C86;
+      background: transparent;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #0E7C86;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .btn-outline:hover {
+      background: #0E7C86;
+      color: white;
+    }
+    .btn-primary {
+      background: #0E7C86;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 8px rgba(14,124,134,0.2);
+    }
+    .btn-primary:hover {
+      background: #0a5f67;
+      transform: translateY(-2px);
+    }
+    .btn-secondary {
+      background: white;
+      border: 1px solid #CDD5DF;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .hero {
+      padding: 60px 0 80px 0;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 48px;
+    }
+    .hero-left {
+      flex: 1.2;
+    }
+    .hero-right {
+      flex: 0.9;
+      background: linear-gradient(145deg, #EFF7F8, #E2EDEF);
+      border-radius: 48px;
+      padding: 20px;
+      text-align: center;
+    }
+    .badge {
+      background: #EAF6F7;
+      color: #0E7C86;
+      padding: 6px 14px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-block;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: 3.8rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #4A5B6E;
+      margin-bottom: 32px;
+      max-width: 550px;
+    }
+    .phone-mock {
+      max-width: 260px;
+      margin: 0 auto;
+    }
+    .stats-grid {
+      display: flex;
+      gap: 32px;
+      margin-top: 40px;
+    }
+    .stat {
+      font-weight: 700;
+    }
+    .stat-number {
+      font-size: 2rem;
+      color: #0E7C86;
+    }
+    section {
+      padding: 80px 0;
+      border-bottom: 1px solid #E9EDF2;
+    }
+    .section-title {
+      font-size: 2.3rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      text-align: center;
+    }
+    .grid-2cols {
+      display: flex;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+    .problem-box, .solution-box {
+      flex: 1;
+      background: white;
+      border-radius: 32px;
+      padding: 32px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.02), 0 2px 6px rgba(0,0,0,0.05);
+    }
+    .problem-box {
+      border-left: 5px solid #E15A5A;
+    }
+    .solution-box {
+      border-left: 5px solid #0E7C86;
+    }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 28px;
+      margin-top: 20px;
+    }
+    .feature-card {
+      background: white;
+      border-radius: 28px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px -5px rgba(0,0,0,0.03), 0 2px 4px rgba(0,0,0,0.05);
+      transition: 0.2s;
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 16px;
+    }
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 40px;
+      margin: 40px 0;
+    }
+    .step {
+      text-align: center;
+      max-width: 220px;
+    }
+    .step-number {
+      background: #0E7C86;
+      color: white;
+      width: 48px;
+      height: 48px;
+      border-radius: 60px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.5rem;
+      margin-bottom: 16px;
+    }
+    .comparison-table {
+      display: flex;
+      flex-wrap: wrap;
+      background: #F8FAFE;
+      border-radius: 36px;
+      overflow: hidden;
+      margin-top: 30px;
+    }
+    .comp-col {
+      flex: 1;
+      padding: 24px 28px;
+    }
+    .comp-col:first-child {
+      background: #F0F3F9;
+    }
+    .comp-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px solid #E0E7EF;
+      padding: 14px 0;
+    }
+    .tech-stack {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 40px 0;
+    }
+    .tech-pill {
+      background: #EFF7F8;
+      padding: 10px 22px;
+      border-radius: 60px;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+    .cta-section {
+      background: linear-gradient(105deg, #102B32 0%, #1A4E59 100%);
+      border-radius: 48px;
+      padding: 60px 40px;
+      text-align: center;
+      color: white;
+      margin: 40px 0;
+    }
+    footer {
+      padding: 48px 0 32px;
+      text-align: center;
+      color: #5B6F87;
+    }
+    @media (max-width: 800px) {
+      .hero h1 { font-size: 2.6rem; }
+      .navbar { flex-direction: column; }
+      .nav-links { flex-wrap: wrap; justify-content: center; gap: 20px; }
+      .container { padding: 0 20px; }
+      section { padding: 50px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="navbar">
+      <div class="logo">Scan<span>Case</span></div>
+      <div class="nav-links">
+        <a href="#tech">Технологии</a>
+        <a href="#benefits">Преимущества</a>
+        <a href="#b2b">Бизнесу</a>
+        <a href="#team">Команда</a>
+      </div>
+      <button class="btn-outline" onclick="location.href='#contact'">Связаться</button>
+    </div>
+
+    <!-- Hero -->
+    <div class="hero">
+      <div class="hero-left">
+        <div class="badge">✨ Активная метка — всегда под рукой</div>
+        <h1>Все пропуска, карты и данные<br> в одном чехле</h1>
+        <p>ScanCase — умный чехол с NFC/RFID, аппаратным шифрованием и автономностью до 30 дней. Работает даже без телефона.</p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <button class="btn-primary" onclick="alert('Свяжитесь с нами для предзаказа!')">📱 Заказать пилот</button>
+          <button class="btn-secondary" onclick="location.href='#how'">Как работает →</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat"><span class="stat-number">30 дней</span><br>автономной работы</div>
+          <div class="stat"><span class="stat-number">99%</span><br>совместимость со СКУД</div>
+          <div class="stat"><span class="stat-number">19 млн ₽</span><br>выручка в 1-й год</div>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="phone-mock">📱✨<br><span style="font-weight: bold; font-size: 1.4rem;">ScanCase</span><br>NFC • RFID • e-paper
+        <div style="margin-top: 20px; background: #fff; border-radius: 28px; padding: 12px; font-size: 0.8rem; color:#0E7C86;">активная метка<br>всегда с вами</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Проблема + решение -->
+  <section style="background: #F9FBFD;">
+    <div class="container">
+      <div class="grid-2cols">
+        <div class="problem-box">
+          <h3 style="font-size: 1.8rem; margin-bottom: 16px;">😣 Проблема</h3>
+          <ul style="list-style: none; line-height: 2;">
+            <li>❌ Потеря/забытый пропуск — потеря доступа</li>
+            <li>❌ Десяток карт в кошельке и телефоне</li>
+            <li>❌ Телефон разрядился — не пройти</li>
+            <li>❌ Невозможно быстро поделиться контактами</li>
+          </ul>
+        </div>
+        <div class="solution-box">
+          <h3 style="font-size: 1.8rem; margin-bottom: 16px;">✅ Решение — ScanCase</h3>
+          <ul style="list-style: none; line-height: 2;">
+            <li>✔️ Один чехол = все пропуска + визитка + данные</li>
+            <li>✔️ Работает без телефона, не разряжается месяц</li>
+            <li>✔️ Защита AES-128 + Secure Element</li>
+            <li>✔️ Цифровая визитка и жизненно важная информация</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Что храним -->
+  <div class="container" id="tech">
+    <section>
+      <div class="section-title">📦 Всё, что нужно — под рукой</div>
+      <div class="card-grid">
+        <div class="feature-card"><div class="feature-icon">🎓</div><h3>Студенческий пропуск</h3><p>Вход в вуз, библиотеку, общежитие</p></div>
+        <div class="feature-card"><div class="feature-icon">🏢</div><h3>Офисный доступ</h3><p>Бизнес-центры, парковки, турникеты</p></div>
+        <div class="feature-card"><div class="feature-icon">📇</div><h3>Цифровая визитка</h3><p>Поделился контактом за секунду</p></div>
+        <div class="feature-card"><div class="feature-icon">🆘</div><h3>Важные данные</h3><p>Аллергии, группа крови, контакты близких</p></div>
+        <div class="feature-card"><div class="feature-icon">🔑</div><h3>Эмуляция ключей</h3><p>Домофоны, замки, карты доступа</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Как работает -->
+  <div class="container" id="how">
+    <section>
+      <div class="section-title">⚙️ Как это работает</div>
+      <div class="steps">
+        <div class="step"><div class="step-number">1</div><h3>Сканируйте</h3><p>Приложением ScanCase считываете карту/пропуск</p></div>
+        <div class="step"><div class="step-number">2</div><h3>Шифруйте</h3><p>Данные защищены AES-128 и сохраняются в чехле</p></div>
+        <div class="step"><div class="step-number">3</div><h3>Эмулируйте</h3><p>Поднесите чехол к считывателю — доступ открыт!</p></div>
+      </div>
+      <div style="background: #EFF7F8; border-radius: 32px; padding: 24px; text-align: center; margin-top: 20px;">
+        🔋 Автономная работа <strong>до 30 дней</strong> без подзарядки • работает даже при разряженном телефоне
+      </div>
+    </section>
+  </div>
+
+  <!-- Технологии + инновационная новизна -->
+  <div class="container">
+    <section>
+      <div class="section-title">🧬 Инновационная новизна</div>
+      <div class="comparison-table">
+        <div class="comp-col"><h3>📌 Традиционные карты</h3>
+          <div class="comp-row"><span>Много разных карт</span><span>❌</span></div>
+          <div class="comp-row"><span>Зависимость от телефона</span><span>❌</span></div>
+          <div class="comp-row"><span>Пассивная метка</span><span>❌</span></div>
+          <div class="comp-row"><span>Легко скопировать</span><span>❌</span></div>
+          <div class="comp-row"><span>Только доступ</span><span>❌</span></div>
+        </div>
+        <div class="comp-col"><h3>🚀 ScanCase</h3>
+          <div class="comp-row"><span>Все пропуска в одном чехле</span><span>✅</span></div>
+          <div class="comp-row"><span>Автономно до 30 дней</span><span>✅</span></div>
+          <div class="comp-row"><span>Активная метка + E-paper</span><span>✅</span></div>
+          <div class="comp-row"><span>Secure Element + AES-128</span><span>✅</span></div>
+          <div class="comp-row"><span>Визитка, медданные, ключи</span><span>✅</span></div>
+        </div>
+      </div>
+      <div class="tech-stack">
+        <span class="tech-pill">NFC / RFID (Mifare, EM-Marine)</span>
+        <span class="tech-pill">BLE синхронизация</span>
+        <span class="tech-pill">E-paper дисплей</span>
+        <span class="tech-pill">Android • Kotlin</span>
+        <span class="tech-pill">AES-128 + Secure Element</span>
+        <span class="tech-pill">FastAPI • PostgreSQL</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Преимущества -->
+  <div class="container" id="benefits">
+    <section>
+      <div class="section-title">🏆 Почему ScanCase лучше</div>
+      <div class="card-grid">
+        <div class="feature-card"><div class="feature-icon">📱</div><h3>Всегда с собой</h3><p>Чехол на телефоне — не забывается</p></div>
+        <div class="feature-card"><div class="feature-icon">⚡</div><h3>Мгновенный доступ</h3><p>Без разблокировки телефона, <0.5 сек</p></div>
+        <div class="feature-card"><div class="feature-icon">🔒</div><h3>Защита от копирования</h3><p>Аппаратное шифрование</p></div>
+        <div class="feature-card"><div class="feature-icon">🎨</div><h3>Кастомизация</h3><p>Материалы, цвет, дизайн под заказ</p></div>
+        <div class="feature-card"><div class="feature-icon">🌍</div><h3>Совместимость 99% СКУД</h3><p>Работает с турникетами, домофонами</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- B2B -->
+  <div class="container" id="b2b">
+    <section>
+      <div class="section-title">🏢 Для бизнеса и вузов</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: center;">
+        <div style="background:#F0F9FA; border-radius: 28px; padding: 28px; flex:1; min-width: 220px;">
+          <div class="feature-icon">🎯</div>
+          <h3>Брендирование чехлов</h3>
+          <p>Логотип компании, корпоративные цвета</p>
+        </div>
+        <div style="background:#F0F9FA; border-radius: 28px; padding: 28px; flex:1;">
+          <div class="feature-icon">📊</div>
+          <h3>Управление доступами</h3>
+          <p>Корпоративные лицензии, аналитика</p>
+        </div>
+        <div style="background:#F0F9FA; border-radius: 28px; padding: 28px; flex:1;">
+          <div class="feature-icon">🤝</div>
+          <h3>Оптовые поставки</h3>
+          <p>Скидки, индивидуальные условия</p>
+        </div>
+      </div>
+      <div style="text-align: center; margin-top: 40px;">
+        <button class="btn-primary" onclick="alert('Напишите нам: scancase.official@gmail.com')">Стать партнёром →</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Дорожная карта -->
+  <div class="container">
+    <section>
+      <div class="section-title">📌 Дорожная карта</div>
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px;">
+        <div style="flex:1; background:#F4F9FB; border-radius: 24px; padding: 20px;"><span style="background:#0E7C86; padding:2px 12px; border-radius: 40px; color:white;">✅</span><h3 style="margin: 12px 0;">Валидация</h3><p>Опросы ЦА, подтверждение проблемы</p></div>
+        <div style="flex:1; background:#F4F9FB; border-radius: 24px; padding: 20px;"><span style="background:#0E7C86; padding:2px 12px; border-radius: 40px; color:white;">⚙️</span><h3 style="margin: 12px 0;">MVP + Приложение</h3><p>Android-приложение, прототип чехла</p></div>
+        <div style="flex:1; background:#F4F9FB; border-radius: 24px; padding: 20px;"><span style="background:#0E7C86; padding:2px 12px; border-radius: 40px; color:white;">📡</span><h3 style="margin: 12px 0;">Пилоты в вузах/офисах</h3><p>Тестирование реальными пользователями</p></div>
+        <div style="flex:1; background:#F4F9FB; border-radius: 24px; padding: 20px;"><span style="background:#0E7C86; padding:2px 12px; border-radius: 40px; color:white;">🚀</span><h3 style="margin: 12px 0;">B2B контракты</h3><p>Корпоративные продажи + маркетплейсы</p></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Команда -->
+  <div class="container" id="team">
+    <section>
+      <div class="section-title">👥 Команда проекта</div>
+      <div style="display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;">
+        <div style="text-align: center;">
+          <div style="background:#D9EFF2; width: 120px; height: 120px; border-radius: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 3rem;">👨‍💻</div>
+          <h3>Павел Лапука</h3>
+          <p>Основатель, Lead Developer<br>Аппаратная часть, бэкенд, приложение</p>
+        </div>
+        <div style="text-align: center;">
+          <div style="background:#D9EFF2; width: 120px; height: 120px; border-radius: 120px; margin: 0 auto; display: flex; align-items: center; justify-content: center; font-size: 3rem;">🎨</div>
+          <h3>Дарина Бороздина</h3>
+          <p>Project Manager, UI/UX<br>Дизайн, базы данных, сценарии</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- экономика + цифры -->
+  <div class="container">
+    <section>
+      <div class="section-title">📊 Экономика проекта</div>
+      <div style="display: flex; flex-wrap: wrap; gap: 32px; justify-content: center;">
+        <div style="background: #FFFFFF; border-radius: 32px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); min-width: 180px; text-align: center;">
+          <div style="font-size: 2.2rem; font-weight: 800; color:#0E7C86;">4 900 ₽</div>
+          <div>средняя цена чехла</div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 32px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); min-width: 180px; text-align: center;">
+          <div style="font-size: 2.2rem; font-weight: 800; color:#0E7C86;">3 875 шт.</div>
+          <div>продаж в первый год</div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 32px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); min-width: 180px; text-align: center;">
+          <div style="font-size: 2.2rem; font-weight: 800; color:#0E7C86;">19 млн ₽</div>
+          <div>выручка год 1</div>
+        </div>
+        <div style="background: #FFFFFF; border-radius: 32px; padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.04); min-width: 180px; text-align: center;">
+          <div style="font-size: 2.2rem; font-weight: 800; color:#0E7C86;">14,4 млн ₽</div>
+          <div>чистая прибыль на 5-й год</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Заключение и CTA -->
+  <div class="container" id="contact">
+    <div class="cta-section">
+      <h2 style="font-size: 2rem;">Готов к запуску MVP</h2>
+      <p style="font-size: 1.2rem; margin: 20px 0; opacity: 0.9;">Ищем партнёров, пилотные площадки и инвесторов для масштабирования</p>
+      <div style="display: flex; gap: 18px; justify-content: center; flex-wrap: wrap;">
+        <button class="btn-primary" style="background: white; color:#0E7C86;" onclick="location.href='mailto:scancase.official@gmail.com'">📧 Написать нам</button>
+        <button class="btn-outline" style="border-color: white; color: white;" onclick="alert('Telegram: @scancase_official')">📱 Telegram-канал</button>
+      </div>
+      <div style="margin-top: 32px; font-size: 0.9rem;">
+        📞 +7 (987) 246 01 32  |  📧 scancase.official@gmail.com
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 ScanCase — умный чехол с активной NFC/RFID-меткой. Все права защищены.</p>
+      <p style="margin-top: 12px;">Студенческий стартап | Технологии будущего сегодня</p>
+    </div>
+  </footer>
+  <script>
+    // гладкая прокрутка
+    document.querySelectorAll('.nav-links a, .btn-secondary').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const hash = this.getAttribute('href');
+        if(hash && hash.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(hash);
+          if(target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
